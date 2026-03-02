@@ -5,15 +5,11 @@
       "right": { "type": "cover", "title": "Willkommen", "subtitle": "Klicke zum Umblättern →", "style": "light" }
     },
     {
-      "left": { "type": "image", "url": "photos/foto1.jpg", "placeholder": "🌸 Der Anfang" },
-      "right": { "type": "grid", "images": ["photos/foto2.jpg", "photos/foto3.jpg", "photos/foto4.jpg", "photos/foto5.jpg"] }
+      "left": { "type": "cover", "title": "Voller Überraschungen", "subtitle": "Deine Momente warten auf dich", "style": "light" },
+      "right": { "type": "cover", "title": "Coming soon", "subtitle": "Bald enthüllt... 🤫", "style": "light" }
     },
     {
-      "left": { "type": "image", "url": "photos/foto3.jpg", "placeholder": "😊 Lachen" },
-      "right": { "type": "grid", "images": ["photos/foto6.jpg", "photos/foto7.jpg", "photos/foto8.jpg", "photos/foto9.jpg"] }
-    },
-    {
-      "left": { "type": "image", "url": "photos/foto7.jpg", "placeholder": "🤍 Zusammen" },
+      "left": { "type": "cover", "title": "Sichere dir dein Album", "subtitle": "↓ Ganz unten bestellen", "style": "light" },
       "right": { "type": "cover", "title": "Happy 18th! 🤍", "subtitle": "03.03.", "style": "light" }
     }
   ]

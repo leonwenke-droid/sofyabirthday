@@ -128,11 +128,12 @@
       perspective: 1800px;
       flex-shrink: 0;
       position: relative;
+      padding: 2rem 0;
     }
 
     /* Flipbook-Viewer – zeigt PDF/Inhalt wie DearFlip */
     .flipbook-viewer {
-      min-height: 380px;
+      min-height: 450px;
       position: relative;
     }
 
@@ -154,67 +155,71 @@
       margin-top: 1.5rem;
     }
 
-    /* Oberfläche – Buch liegt auf dunkler Fläche wie in der Inspo */
+    /* Oberfläche – Buch liegt auf dunkler Fläche */
     .album-3d-surface {
-      width: 520px;
-      height: 320px;
+      width: 580px;
+      height: 380px;
       position: relative;
       transform-style: preserve-3d;
-      transform: rotateX(8deg) rotateY(-5deg);
+      transform: rotateX(12deg) rotateY(-8deg);
+      filter: drop-shadow(0 25px 50px rgba(0,0,0,0.5));
     }
 
-    .album-3d-surface::after {
+    .album-3d-surface::before {
       content: '';
       position: absolute;
-      bottom: -30px;
+      bottom: -50px;
       left: 50%;
       transform: translateX(-50%);
-      width: 400px;
-      height: 20px;
-      background: radial-gradient(ellipse, rgba(0,0,0,0.4) 0%, transparent 70%);
+      width: 450px;
+      height: 40px;
+      background: radial-gradient(ellipse 80% 50%, rgba(0,0,0,0.5) 0%, transparent 70%);
       pointer-events: none;
     }
 
-    /* Offenes Buch – linke Seite flach, rechte Seite aufgestellt (V-Form) */
+    /* Offenes Buch – größer, mehr Tiefe */
     .album-3d-book {
       position: absolute;
-      width: 480px;
-      height: 300px;
+      width: 540px;
+      height: 360px;
       left: 50%;
       top: 50%;
-      margin-left: -240px;
-      margin-top: -150px;
+      margin-left: -270px;
+      margin-top: -180px;
       transform-style: preserve-3d;
-      perspective: 1200px;
+      perspective: 2000px;
     }
 
-    /* Linke Seite – liegt flach */
+    /* Linke Seite – liegt flach, Papier-Textur */
     .album-page-left {
       position: absolute;
       left: 0;
       top: 0;
-      width: 240px;
-      height: 300px;
-      background: #f8f6f2;
+      width: 270px;
+      height: 360px;
+      background: linear-gradient(135deg, #faf8f5 0%, #f0ebe3 100%);
       transform-origin: right center;
       transform: rotateY(0deg);
       box-shadow: 
-        inset 0 0 0 1px rgba(0,0,0,0.08),
-        -5px 0 15px rgba(0,0,0,0.1);
+        inset 1px 0 0 rgba(255,255,255,0.8),
+        inset -1px 0 0 rgba(0,0,0,0.04),
+        -8px 0 25px rgba(0,0,0,0.15),
+        -2px 0 8px rgba(0,0,0,0.08);
       overflow: hidden;
       cursor: pointer;
       transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s ease;
       backface-visibility: hidden;
+      border-radius: 0 2px 2px 0;
     }
 
     .album-page-left:hover {
-      box-shadow: inset 0 0 0 1px rgba(201,169,98,0.3), -5px 0 20px rgba(0,0,0,0.15);
+      box-shadow: inset 0 0 0 1px rgba(201,169,98,0.25), -8px 0 30px rgba(0,0,0,0.2);
     }
 
     /* Flipbook: Linke Seite blättert nach rechts */
     .album-page-left.flip-out {
       transform: rotateY(180deg);
-      box-shadow: -15px 5px 40px rgba(0,0,0,0.4);
+      box-shadow: -20px 8px 50px rgba(0,0,0,0.45);
       pointer-events: none;
     }
 
@@ -228,35 +233,38 @@
       transition: transform 0.65s cubic-bezier(0.33, 0, 0.2, 1), box-shadow 0.3s ease;
     }
 
-    /* Rechte Seite – steht auf (V-Winkel) */
+    /* Rechte Seite – steht auf (V-Winkel), stärkere 3D-Wirkung */
     .album-page-right {
       position: absolute;
-      left: 240px;
+      left: 270px;
       top: 0;
-      width: 240px;
-      height: 300px;
-      background: #f8f6f2;
+      width: 270px;
+      height: 360px;
+      background: linear-gradient(135deg, #faf8f5 0%, #f0ebe3 100%);
       transform-origin: left center;
-      transform: rotateY(-35deg);
+      transform: rotateY(-38deg);
       box-shadow: 
-        inset 0 0 0 1px rgba(0,0,0,0.08),
-        8px 5px 25px rgba(0,0,0,0.25),
-        0 0 0 1px rgba(0,0,0,0.05);
+        inset 1px 0 0 rgba(255,255,255,0.6),
+        inset -1px 0 0 rgba(0,0,0,0.05),
+        12px 8px 35px rgba(0,0,0,0.35),
+        4px 2px 15px rgba(0,0,0,0.2),
+        0 0 0 1px rgba(0,0,0,0.03);
       overflow: hidden;
       cursor: pointer;
       transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s ease;
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
+      border-radius: 2px 0 0 2px;
     }
 
     .album-page-right:hover {
-      box-shadow: inset 0 0 0 1px rgba(201,169,98,0.3), 8px 5px 30px rgba(0,0,0,0.3);
+      box-shadow: inset 0 0 0 1px rgba(201,169,98,0.2), 12px 8px 40px rgba(0,0,0,0.4);
     }
 
     /* Flipbook: Rechte Seite blättert nach links */
     .album-page-right.flip-out {
       transform: rotateY(-180deg);
-      box-shadow: 15px 5px 40px rgba(0,0,0,0.4);
+      box-shadow: 20px 8px 55px rgba(0,0,0,0.5);
       pointer-events: none;
     }
 
@@ -266,21 +274,25 @@
     }
 
     .album-page-right.flip-in.animating {
-      transform: rotateY(-35deg);
-      box-shadow: 8px 5px 25px rgba(0,0,0,0.25);
+      transform: rotateY(-38deg);
+      box-shadow: 12px 8px 35px rgba(0,0,0,0.35);
       transition: transform 0.65s cubic-bezier(0.33, 0, 0.2, 1), box-shadow 0.65s ease;
     }
 
-    /* Buchrücken in der Mitte */
+    /* Buchrücken – dicker, realistischer */
     .album-spine {
       position: absolute;
-      left: 238px;
+      left: 266px;
       top: 0;
-      width: 4px;
-      height: 300px;
-      background: linear-gradient(90deg, #2d2528 0%, #1a1518 50%, #2d2528 100%);
-      transform: translateZ(-2px);
-      box-shadow: inset 0 0 8px rgba(0,0,0,0.5);
+      width: 8px;
+      height: 360px;
+      background: linear-gradient(90deg, #1a1518 0%, #2d2528 30%, #1a1518 50%, #2d2528 70%, #1a1518 100%);
+      transform: translateZ(-4px);
+      box-shadow: 
+        inset 2px 0 6px rgba(0,0,0,0.6),
+        inset -2px 0 6px rgba(0,0,0,0.4),
+        0 0 10px rgba(0,0,0,0.3);
+      border-radius: 2px;
     }
 
     /* Seiteninhalt – linke Seite: ein großes Bild */
@@ -305,6 +317,11 @@
       border: 1px solid rgba(0,0,0,0.06);
     }
 
+    .album-page-left .spread-content,
+    .album-page-right .spread-content {
+      box-shadow: inset 0 0 30px rgba(0,0,0,0.02);
+    }
+
     .spread-content {
       position: absolute;
       inset: 0;
@@ -316,7 +333,8 @@
     }
 
     .page-grid.spread-content {
-      padding: 10px;
+      padding: 14px;
+      gap: 10px;
     }
 
     .album-page-left .spread-content img,
@@ -346,7 +364,7 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       grid-template-rows: 1fr 1fr;
-      gap: 6px;
+      gap: 10px;
       width: 100%;
       height: 100%;
     }
@@ -355,6 +373,8 @@
       background: #e8e4de;
       overflow: hidden;
       border: 1px solid rgba(0,0,0,0.06);
+      border-radius: 4px;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.5);
     }
 
     .album-page-right .page-grid-item img {
@@ -400,19 +420,21 @@
       justify-content: center;
       background: linear-gradient(145deg, var(--midnight-rose) 0%, var(--bg-cream) 100%);
       border: 1px solid rgba(201,169,98,0.3);
+      box-shadow: inset 0 0 80px rgba(201,169,98,0.08);
     }
 
     .album-cover-spread .cover-title {
       font-family: 'Playfair Display', serif;
-      font-size: 2.5rem;
+      font-size: 2.8rem;
       font-weight: 700;
       color: var(--gold);
+      text-shadow: 0 2px 20px rgba(0,0,0,0.15);
     }
 
     .album-cover-spread .cover-subtitle {
-      font-size: 1rem;
+      font-size: 1.1rem;
       color: var(--cream-muted);
-      margin-top: 0.5rem;
+      margin-top: 0.6rem;
     }
 
     /* Navigation – Seiten umblättern */
@@ -813,29 +835,30 @@
       }
       .album-3d-surface {
         width: 100%;
-        max-width: 360px;
-        height: 260px;
+        max-width: 400px;
+        height: 300px;
       }
       .album-3d-book {
-        width: 320px;
-        height: 220px;
-        margin-left: -160px;
-        margin-top: -110px;
+        width: 360px;
+        height: 260px;
+        margin-left: -180px;
+        margin-top: -130px;
       }
       .album-page-left,
       .album-page-right {
-        width: 160px;
-        height: 220px;
+        width: 180px;
+        height: 260px;
       }
       .album-page-right {
-        left: 160px;
+        left: 180px;
       }
       .album-spine {
-        left: 158px;
-        height: 220px;
+        left: 176px;
+        width: 8px;
+        height: 260px;
       }
       .album-cover-spread .cover-title {
-        font-size: 1.8rem;
+        font-size: 2rem;
       }
     }
   </style>
@@ -866,60 +889,34 @@
     </div>
   </section>
 
-  <!-- GALLERY -->
+  <!-- GALLERY – Teaser (Bilder folgen) -->
   <section class="gallery-section fade-in">
     <h2>Unsere Momente</h2>
+    <p style="text-align:center;color:var(--cream-muted);margin-bottom:2rem;font-size:1rem">Bald enthüllt – sichere dir dein Album unten! ✨</p>
     <div class="gallery-grid">
-      <!-- 📸 FOTO ERSETZEN: photos/foto1.jpg -->
-      <div class="album-photo" data-story="Unser erster gemeinsamer Moment">
-        <img src="photos/foto1.jpg" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" alt="Erster Moment">
-        <div class="photo-placeholder" style="display:none">🌸<br><span style="font-size:0.9rem">Der Anfang</span></div>
-        <div class="photo-caption">Der Anfang</div>
+      <div class="album-photo" data-story="Teaser">
+        <div class="photo-placeholder locked" style="display:flex">🌸<br><span style="font-size:0.9rem">Coming soon</span></div>
+        <div class="photo-caption">Coming soon</div>
       </div>
-      <!-- 📸 FOTO ERSETZEN: photos/foto2.jpg -->
-      <div class="album-photo" data-story="Gemeinsame Abenteuer">
-        <img src="photos/foto2.jpg" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" alt="Abenteuer">
-        <div class="photo-placeholder" style="display:none">🌅<br><span style="font-size:0.9rem">Abenteuer</span></div>
-        <div class="photo-caption">Abenteuer</div>
+      <div class="album-photo" data-story="Teaser">
+        <div class="photo-placeholder locked" style="display:flex">🌅<br><span style="font-size:0.9rem">Coming soon</span></div>
+        <div class="photo-caption">Coming soon</div>
       </div>
-      <!-- 📸 FOTO ERSETZEN: photos/foto3.jpg -->
-      <div class="album-photo" data-story="Lachen und Spaß">
-        <img src="photos/foto3.jpg" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" alt="Lachen">
-        <div class="photo-placeholder" style="display:none">😊<br><span style="font-size:0.9rem">Lachen</span></div>
-        <div class="photo-caption">Lachen</div>
+      <div class="album-photo" data-story="Teaser">
+        <div class="photo-placeholder locked" style="display:flex">😊<br><span style="font-size:0.9rem">Coming soon</span></div>
+        <div class="photo-caption">Coming soon</div>
       </div>
-      <!-- 📸 FOTO ERSETZEN: photos/foto4.jpg -->
-      <div class="album-photo" data-story="Besondere Orte">
-        <img src="photos/foto4.jpg" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" alt="Orte">
-        <div class="photo-placeholder" style="display:none">📍<br><span style="font-size:0.9rem">Unsere Orte</span></div>
-        <div class="photo-caption">Unsere Orte</div>
+      <div class="album-photo" data-story="Teaser">
+        <div class="photo-placeholder locked" style="display:flex">📍<br><span style="font-size:0.9rem">Coming soon</span></div>
+        <div class="photo-caption">Coming soon</div>
       </div>
-      <!-- 🔒 Locked – wird später enthüllt -->
-      <div class="album-photo" data-story="Wird noch enthüllt">
-        <div class="photo-placeholder locked" style="display:flex">🔒<br><span style="font-size:0.9rem">Wird noch enthüllt...</span></div>
-        <div class="photo-caption">Wird noch enthüllt... 🔒</div>
+      <div class="album-photo" data-story="Teaser">
+        <div class="photo-placeholder locked" style="display:flex">✨<br><span style="font-size:0.9rem">Coming soon</span></div>
+        <div class="photo-caption">Coming soon</div>
       </div>
-      <!-- 🔒 Locked – wird später enthüllt -->
-      <div class="album-photo" data-story="Wird noch enthüllt">
-        <div class="photo-placeholder locked" style="display:flex">🔒<br><span style="font-size:0.9rem">Wird noch enthüllt...</span></div>
-        <div class="photo-caption">Wird noch enthüllt... 🔒</div>
-      </div>
-      <!-- 📸 FOTO ERSETZEN: photos/foto7.jpg -->
-      <div class="album-photo" data-story="Zusammen sein">
-        <img src="photos/foto7.jpg" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" alt="Zusammen">
-        <div class="photo-placeholder" style="display:none">🤍<br><span style="font-size:0.9rem">Zusammen</span></div>
-        <div class="photo-caption">Zusammen</div>
-      </div>
-      <!-- 🔒 Locked – wird später enthüllt -->
-      <div class="album-photo" data-story="Wird noch enthüllt">
-        <div class="photo-placeholder locked" style="display:flex">🔒<br><span style="font-size:0.9rem">Wird noch enthüllt...</span></div>
-        <div class="photo-caption">Wird noch enthüllt... 🔒</div>
-      </div>
-      <!-- 📸 FOTO ERSETZEN: photos/foto9.jpg -->
-      <div class="album-photo" data-story="Unser schönster Moment">
-        <img src="photos/foto9.jpg" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" alt="Schönster Moment">
-        <div class="photo-placeholder" style="display:none">✨<br><span style="font-size:0.9rem">Der schönste</span></div>
-        <div class="photo-caption">Der schönste Moment</div>
+      <div class="album-photo" data-story="Teaser">
+        <div class="photo-placeholder locked" style="display:flex">🤍<br><span style="font-size:0.9rem">Coming soon</span></div>
+        <div class="photo-caption">Coming soon</div>
       </div>
     </div>
   </section>
@@ -1250,8 +1247,29 @@
 
     document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
 
-    // ━━━ ORDER BUTTON + CONFETTI EXPLOSION ━━━
+    // ━━━ ORDER BUTTON + WEBHOOK + CONFETTI ━━━
+    const WEBHOOK_URL = 'https://n8n.srv881499.hstgr.cloud/webhook/3f1bde21-083e-41d8-9b05-b8fba83149f1';
+
     document.getElementById('orderBtn').addEventListener('click', function() {
+      const btn = this;
+      btn.disabled = true;
+      btn.textContent = 'Wird gesendet...';
+
+      // n8n-Webhook: Du bekommst eine Email
+      fetch(WEBHOOK_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          source: 'sofyabirthday',
+          action: 'order',
+          timestamp: new Date().toISOString(),
+          message: 'Sofya hat bestellt!'
+        })
+      }).then(() => {}).catch(() => {}).finally(() => {
+        btn.disabled = false;
+        btn.textContent = 'Jetzt mein Album sichern 🎁';
+      });
+
       const canvas = document.getElementById('orderConfetti');
       const ctx = canvas.getContext('2d');
       canvas.width = window.innerWidth;
