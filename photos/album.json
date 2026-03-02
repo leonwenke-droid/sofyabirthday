@@ -1,0 +1,20 @@
+{
+  "spreads": [
+    {
+      "left": { "type": "cover", "title": "Sofya – 18", "subtitle": "Dein Fotoalbum" },
+      "right": { "type": "cover", "title": "Willkommen", "subtitle": "Klicke zum Umblättern →", "style": "light" }
+    },
+    {
+      "left": { "type": "image", "url": "photos/foto1.jpg", "placeholder": "🌸 Der Anfang" },
+      "right": { "type": "grid", "images": ["photos/foto2.jpg", "photos/foto3.jpg", "photos/foto4.jpg", "photos/foto5.jpg"] }
+    },
+    {
+      "left": { "type": "image", "url": "photos/foto3.jpg", "placeholder": "😊 Lachen" },
+      "right": { "type": "grid", "images": ["photos/foto6.jpg", "photos/foto7.jpg", "photos/foto8.jpg", "photos/foto9.jpg"] }
+    },
+    {
+      "left": { "type": "image", "url": "photos/foto7.jpg", "placeholder": "🤍 Zusammen" },
+      "right": { "type": "cover", "title": "Happy 18th! 🤍", "subtitle": "03.03.", "style": "light" }
+    }
+  ]
+}
